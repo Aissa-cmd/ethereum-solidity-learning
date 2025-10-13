@@ -17,5 +17,10 @@ install :; forge install cyfrin/foundry-devops@0.2.2 && forge install smartcontr
 # Update Dependencies
 update:; forge update
 
+# NETWORK_ARGS := --rpc-url http://localhost:8545 --private-key
+	
+deploy-anvil:
+	forge script ./script/FundMe.s.sol:FundMeScript --rpc-url http://localhost:8545 --account anvil0 --broadcast
+
 deploy-sepolia:
 	forge script ./script/FundMe.s.sol:FundMeScript --rpc-url $(SEPOLIA_TESTNET) --account sepolia1 --verify --etherscan-api-key $(ETHERSCAN_API_KEY) --broadcast
